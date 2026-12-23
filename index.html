@@ -6,8 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--panel:light-dark(#f3f3f3,#0f0f0f);--hot:#2fa3a8;--hotink:light-dark(#17686c,#58c3c8);--table:light-dark(#fafafa,#0a0a0a);--area:light-dark(#e2e2e2,#262626);--dot:light-dark(#6b6b6b,#9a9a9a);--arm:light-dark(#8a8a8a,#c4c4c4)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0f0f0f;--hot:#2fa3a8;--hotink:#58c3c8;--table:#0a0a0a;--area:#2b2b2b;--dot:#9a9a9a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",sans-serif;overflow-x:clip}
 .band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
@@ -52,6 +51,9 @@ footer{color:var(--soft);font-size:15px}footer a{color:var(--hotink)}
 @media(max-width:859px){.split{gap:20px}#steps{margin-top:0}#cap{min-height:150px}}
 @media(max-width:420px){#steps button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.dot,.thin{animation:none}}
+.stage{position:relative;background:var(--table);outline:1px solid var(--line)}.stage svg.table{outline:0;background:none}
+.stage canvas,.stage .over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.stage.turn canvas{pointer-events:auto;cursor:grab}.stage.turn canvas:active{cursor:grabbing}
+.stage .msg{position:absolute;left:16px;top:14px;color:var(--soft);font-size:14px}
 </style></head><body>
 
 <header class="band hero"><div class="in">
@@ -59,15 +61,15 @@ footer{color:var(--soft);font-size:15px}footer a{color:var(--hotink)}
 <div class="split flip">
 <div class="top"><h1>See what your robot hasn’t practised</h1>
 <p class="lead">Robots learn by copying recordings of a task. Kindtix finds the spots those recordings missed, and tells you what to record next.</p></div>
-<div class="pic"><svg class="table" id="t1" viewBox="0 0 640 350" role="img" aria-label="A fan-shaped map seen from above, with the robot at the bottom. Each of 50 pick-ups leaves a dot. Places with too few dots turn teal, then get filled in."></svg></div>
+<div class="pic"><div class="stage"><svg class="table" id="t1" viewBox="0 0 640 350" role="img" aria-label="A fan-shaped map seen from above, with the robot at the bottom. Each of 50 pick-ups leaves a dot. Places with too few dots turn teal, then get filled in."></svg></div></div>
 <div class="ctl"><ol id="steps"></ol><div id="cap"></div>
 <div class="row" style="margin-top:8px"><button class="main" id="play">Pause</button></div></div>
 </div></div></header>
 
 <section class="band alt"><div class="in split">
 <div class="top"><h2>How one recording becomes one dot</h2>
-<p class="lead">Drag the slider to move through recording 31, as the robot’s joints reported it.</p></div>
-<div class="pic"><svg class="table" id="t2" viewBox="0 0 640 350" role="img" aria-label="Recording 31 seen from above: the arm reaches for the brick on the left, closes on it and carries it to the box on the right."></svg>
+<p class="lead">Drag the slider to move through recording 31. The arm follows all six joint readings.</p></div>
+<div class="pic"><div class="stage"><svg class="table" id="t2" viewBox="0 0 640 350" role="img" aria-label="Recording 31 seen from above: the arm reaches for the brick on the left, closes on it and carries it to the box on the right."></svg></div>
 <div class="gl"><span>Gripper reading, higher is more open</span><span id="gv" class="num"></span></div>
 <svg id="graph" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"></svg>
 <input type="range" id="scrub" min="0" max="1000" value="405" aria-label="Time in the recording">
@@ -79,7 +81,7 @@ footer{color:var(--soft);font-size:15px}footer a{color:var(--hotink)}
 <section class="band"><div class="in split flip">
 <div class="top"><h2>Your turn to fill the map</h2>
 <p class="lead">These are the same 50 recordings. Tap the map to add 10 more at that spot, and see how few it takes until the coach has nothing left to ask for.</p></div>
-<div class="pic"><svg class="table" id="t3" viewBox="0 0 640 350" style="cursor:crosshair" role="img" aria-label="Practice map. Tap to add 10 recordings, or use the buttons beside it."></svg></div>
+<div class="pic"><div class="stage"><svg class="table" id="t3" viewBox="0 0 640 350" style="cursor:crosshair" role="img" aria-label="Practice map. Tap to add 10 recordings, or use the buttons beside it."></svg></div></div>
 <div class="ctl"><div class="nums" style="margin:0"><div><b id="n1"></b><span>recordings</span></div><div><b id="n2"></b><span>of the area has enough</span></div></div>
 <p id="say" aria-live="polite"></p>
 <div class="row"><button class="main" id="follow">Follow the coach</button><button id="rand">Pick a random spot</button><button id="undo">Undo</button><button id="reset">Start again</button></div></div>
@@ -108,17 +110,17 @@ footer{color:var(--soft);font-size:15px}footer a{color:var(--hotink)}
 <li><h3>It doesn’t know what fails</h3><p>It sees thin practice, not the robot’s real mistakes.</p></li></ul>
 </div></section>
 
-<footer class="band alt" style="padding-block:28px"><div class="in"><p>The grey dots and recording 31 are real joint readings from <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a> on Hugging Face (Apache 2.0): 50 recordings of an SO-101 arm putting a pink brick in a box. Teal dots are examples, not recordings. The maps are sketches, not to scale, and left and right can be swapped.</p><p style="margin-top:8px">More about Kindtix at <a href="https://github.com/Kindtix">github.com/Kindtix</a>.</p></div></footer>
+<footer class="band alt" style="padding-block:28px"><div class="in"><p>The grey dots and recording 31 are real joint readings from <a href="https://huggingface.co/datasets/lerobot/svla_so101_pickplace">lerobot/svla_so101_pickplace</a> on Hugging Face (Apache 2.0): 50 recordings of an SO-101 arm putting a pink brick in a box. Teal dots are examples, not recordings. The maps are sketches, not to scale, and left and right can be swapped. On the maps the arm’s movement is an illustration; in recording 31 it follows the readings. The 3D arm is the open-source <a href="https://github.com/TheRobotStudio/SO-ARM100">SO-101</a> by TheRobotStudio (Apache 2.0), simplified for this page.</p><p style="margin-top:8px">More about Kindtix at <a href="https://github.com/Kindtix">github.com/Kindtix</a>.</p></div></footer>
 
 <script>
 {
-const $=i=>document.getElementById(i),W=640,H=350,PAD=26,FAN=66*Math.PI/180,NEAR=.42,BX=W/2,BY=H-PAD,FAR=H-2*PAD;
+const $=i=>document.getElementById(i),W=640,H=350,PAD=26,FAN=66*Math.PI/180,NEAR=.42,FAR=H-2*PAD;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Real pick-ups in lerobot/svla_so101_pickplace: [base joint, shoulder joint] when the
 // gripper closed, one per recording, in the order they were recorded (0 to 49).
 const REAL=[[8.66,2.51],[6.11,3.02],[5.39,4.19],[8.58,3.43],[8.98,4.69],[8.34,6.62],[7.47,4.27],[6.99,3.69],[5.79,3.18],[6.99,1.26],[-22.24,1.42],[-21.84,-5.03],[-21.52,-8.96],[-23.59,8.71],[-21.04,-2.51],[-20.64,-2.51],[-20.96,0.17],[-19.68,3.18],[-21.36,2.01],[-22.48,4.1],[44.99,1.42],[44.27,0.67],[45.47,-12.4],[44.51,-4.36],[45.95,-3.6],[45.15,2.26],[44.19,0.42],[41.64,2.93],[42.59,-4.02],[45.39,1.59],[-55.93,-12.65],[-54.73,-12.9],[-54.97,-11.06],[-54.25,-14.49],[-51.86,-14.91],[-55.69,-11.39],[-54.89,-3.69],[-53.85,-5.86],[-54.65,-6.78],[-54.65,-2.18],[-88.74,-6.95],[-86.19,-15.16],[-87.86,-9.8],[-87.54,-14.07],[-86.19,-17.0],[-85.07,-10.47],[-87.86,-18.68],[-83.79,-21.27],[-87.23,-17.34],[-85.79,-16.25]].map(([b,l],n)=>({b,l,n}));
-// Recording 31, 121 moments: seconds long, when it gripped, and the three joints used here.
-const REC={"s":9.03,"at":3.63,"base":[2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,0.1,-2.9,-8.3,-14.7,-25.9,-33.4,-40.8,-47.3,-54.1,-56.6,-57.0,-57.1,-57.0,-57.0,-57.5,-57.4,-57.4,-57.4,-57.4,-56.9,-56.3,-56.3,-56.2,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.2,-56.0,-55.3,-55.4,-55.1,-53.7,-51.6,-47.8,-42.8,-33.0,-25.3,-17.6,-9.4,2.9,10.4,17.2,24.3,28.3,31.3,36.0,41.9,47.2,52.7,57.4,63.5,67.3,71.2,75.0,80.8,83.6,84.0,84.3,84.4,84.3,82.7,81.2,79.8,79.0,79.1,76.4,65.7,54.9,43.1,32.4,20.3,14.7,8.7,1.3,-3.3,-6.3,-7.8,-9.1,-9.0,-9.3,-9.1,-9.9,-9.1,-7.5,-5.5,-0.5,1.8,4.6,6.7,7.9,8.1,8.0,8.0,8.0,7.9,7.9,7.9,7.9,7.9,7.9,7.9,7.9,7.9],"lift":[-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-93.0,-83.8,-71.0,-58.0,-44.3,-39.1,-36.1,-34.6,-34.1,-34.0,-33.8,-30.3,-25.6,-21.0,-19.8,-19.5,-19.5,-19.5,-18.2,-15.5,-13.9,-13.9,-13.2,-13.1,-13.1,-12.9,-12.9,-12.9,-13.0,-14.4,-16.5,-23.4,-29.5,-35.6,-40.9,-43.2,-41.6,-38.4,-33.7,-31.1,-30.7,-30.7,-30.7,-30.7,-30.7,-30.7,-30.7,-30.2,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.8,-32.0,-32.4,-32.7,-32.7,-32.8,-33.8,-39.2,-45.1,-51.3,-56.2,-64.3,-72.1,-81.9,-92.0,-97.7,-98.5,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6],"grip":[1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,2.4,6.7,17.0,20.9,22.1,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,23.0,23.0,23.0,22.1,16.3,7.2,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,8.1,12.1,12.3,10.4,4.2,1.5,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2]};
+// Recording 31, 121 moments: seconds long, when it gripped, and its six joint readings.
+const REC={"s":9.03,"at":3.63,"base":[2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,2.7,0.1,-2.9,-8.3,-14.7,-25.9,-33.4,-40.8,-47.3,-54.1,-56.6,-57.0,-57.1,-57.0,-57.0,-57.5,-57.4,-57.4,-57.4,-57.4,-56.9,-56.3,-56.3,-56.2,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.2,-56.0,-55.3,-55.4,-55.1,-53.7,-51.6,-47.8,-42.8,-33.0,-25.3,-17.6,-9.4,2.9,10.4,17.2,24.3,28.3,31.3,36.0,41.9,47.2,52.7,57.4,63.5,67.3,71.2,75.0,80.8,83.6,84.0,84.3,84.4,84.3,82.7,81.2,79.8,79.0,79.1,76.4,65.7,54.9,43.1,32.4,20.3,14.7,8.7,1.3,-3.3,-6.3,-7.8,-9.1,-9.0,-9.3,-9.1,-9.9,-9.1,-7.5,-5.5,-0.5,1.8,4.6,6.7,7.9,8.1,8.0,8.0,8.0,7.9,7.9,7.9,7.9,7.9,7.9,7.9,7.9,7.9],"lift":[-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-93.0,-83.8,-71.0,-58.0,-44.3,-39.1,-36.1,-34.6,-34.1,-34.0,-33.8,-30.3,-25.6,-21.0,-19.8,-19.5,-19.5,-19.5,-18.2,-15.5,-13.9,-13.9,-13.2,-13.1,-13.1,-12.9,-12.9,-12.9,-13.0,-14.4,-16.5,-23.4,-29.5,-35.6,-40.9,-43.2,-41.6,-38.4,-33.7,-31.1,-30.7,-30.7,-30.7,-30.7,-30.7,-30.7,-30.7,-30.2,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.1,-30.8,-32.0,-32.4,-32.7,-32.7,-32.8,-33.8,-39.2,-45.1,-51.3,-56.2,-64.3,-72.1,-81.9,-92.0,-97.7,-98.5,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6,-98.6],"elbow":[99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,99.0,98.3,97.3,93.0,86.4,78.3,71.9,66.7,65.8,65.8,65.8,64.7,64.1,62.5,59.8,56.8,55.0,54.6,54.6,54.6,54.6,54.6,54.6,54.5,54.5,53.8,53.7,53.7,53.9,53.9,53.9,53.9,53.9,53.9,53.9,53.9,53.9,53.9,51.5,47.5,42.8,36.5,34.0,33.7,33.7,33.7,33.7,33.7,33.7,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,32.9,34.1,38.3,48.6,57.1,64.1,68.7,74.9,80.3,86.3,92.0,95.9,96.8,97.6,98.7,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9,98.9],"wrist":[73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.7,73.5,73.4,73.2,73.0,72.9,72.9,72.8,72.9,72.9,70.2,63.4,59.1,56.3,55.2,54.6,54.6,54.6,54.6,54.6,54.6,54.6,54.6,54.6,54.6,54.6,51.5,49.1,47.7,47.4,47.4,47.4,47.4,47.4,47.4,47.4,47.4,49.3,55.6,61.5,67.9,72.9,79.5,82.9,84.6,85.1,85.1,85.1,85.2,87.5,88.4,89.1,89.6,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,89.7,90.5,92.5,92.5,92.3,89.2,84.1,81.5,77.6,68.4,62.1,58.9,57.6,57.3,57.3,57.3,57.3,57.3,57.3,57.3,57.3,58.0,62.0,69.0,73.0,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5,73.5],"roll":[-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.0,-55.4,-58.0,-60.0,-61.9,-63.8,-65.8,-66.6,-67.9,-69.3,-70.5,-70.6,-71.1,-71.1,-73.8,-75.6,-76.6,-77.6,-78.4,-78.9,-79.3,-79.5,-79.5,-79.5,-79.5,-80.8,-81.7,-82.6,-83.5,-83.9,-83.9,-83.9,-83.9,-83.9,-83.9,-83.9,-83.9,-83.4,-81.3,-78.5,-74.7,-68.4,-64.7,-60.5,-56.1,-49.9,-46.4,-43.0,-39.4,-37.8,-36.7,-35.5,-33.5,-31.7,-30.4,-29.7,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.5,-29.9,-34.3,-37.9,-42.0,-45.5,-48.0,-50.0,-51.6,-54.3,-55.8,-56.4,-56.5,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.3,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4,-56.4],"grip":[1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,2.4,6.7,17.0,20.9,22.1,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,22.6,23.0,23.0,23.0,22.1,16.3,7.2,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,7.0,8.1,12.1,12.3,10.4,4.2,1.5,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2,1.2]};
 
 // ---- the coach: the same rule and settings as Kindtix Studio (curation/coach.py) ----
 const GRID=40,RADIUS=.1,MOST=10,SPOTS=5,SMALLEST=.02;
@@ -170,14 +172,22 @@ const words=({by:[a,z],share})=>!z?`Put the brick near where recording ${a.n} pi
 const FIRST=coach(REAL),around=k=>range([...REAL,...FIRST.cells].map(c=>c[k])),[B0,B1]=around('b'),[L0,L1]=around('l');
 const polar=p=>({a:(2*(p.b-B0)/(B1-B0)-1)*FAN,r:(NEAR+(1-NEAR)*(p.l-L0)/(L1-L0))*FAR});
 const joints=q=>({b:B0+(q.a/FAN+1)/2*(B1-B0),l:L0+(q.r/FAR-NEAR)/(1-NEAR)*(L1-L0)});
-const xy=q=>({x:BX+q.r*Math.sin(q.a),y:BY-q.r*Math.cos(q.a)}),place=p=>xy(polar(p));
+// The map lies on the table, seen by the same camera that draws the 3D arm. Metres from the
+// robot's turning axis: x straight ahead, y up, z to the right.
+const REACH=.33/FAR,EYE=[-.34,.62,0],LOOK=[.115,0,0],LENS=30;
+const less=(a,b)=>a.map((v,i)=>v-b[i]),dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>a.map(v=>v/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const AHEAD=unit(less(LOOK,EYE)),RIGHT=unit(cross(AHEAD,[0,1,0])),UP=cross(RIGHT,AHEAD),ZOOM=H/2/Math.tan(LENS*Math.PI/360);
+const see=p=>{const d=less(p,EYE),f=ZOOM/dot3(d,AHEAD);return {x:W/2+dot3(d,RIGHT)*f,y:H/2-dot3(d,UP)*f}};
+const floor=(x,y)=>{const d=AHEAD.map((v,i)=>v+RIGHT[i]*(x-W/2)/ZOOM+UP[i]*(H/2-y)/ZOOM),k=-EYE[1]/d[1];return {x:EYE[0]+k*d[0],z:k*d[2]}};
+const at3=(q,h=0)=>[q.r*REACH*Math.cos(q.a),h,q.r*REACH*Math.sin(q.a)];
+const xy=q=>see(at3(q)),place=p=>xy(polar(p));
 // cells of one row that touch become one curved strip
 function strips(res,only){
   const out=[];let run=null;
   const end=()=>{if(!run)return;
     const p=polar({b:run.from.b-res.sb/2,l:run.from.l-res.sl/2}),q=polar({b:run.to.b+res.sb/2,l:run.to.l+res.sl/2});
-    const f=n=>n.toFixed(1),at=(a,r)=>{const c=xy({a,r});return f(c.x)+' '+f(c.y)};
-    out.push(`M${at(p.a,q.r+.4)}A${f(q.r)} ${f(q.r)} 0 0 1 ${at(q.a,q.r+.4)}L${at(q.a,p.r)}A${f(p.r)} ${f(p.r)} 0 0 0 ${at(p.a,p.r)}Z`);run=null};
+    const n=Math.max(2,Math.ceil((q.a-p.a)/.04)),arc=r=>Array.from({length:n+1},(_,i)=>{const c=xy({a:p.a+(q.a-p.a)*i/n,r});return c.x.toFixed(1)+' '+c.y.toFixed(1)});
+    out.push('M'+[...arc(q.r+.5),...arc(p.r).reverse()].join('L')+'Z');run=null};
   for(const c of res.cells){if(!only(c)){end();continue}
     if(run&&run.to.j===c.j&&run.to.i===c.i-1)run.to=c;else{end();run={from:c,to:c}}}
   end();return out.join('');
@@ -185,31 +195,76 @@ function strips(res,only){
 
 const mk=(p,tag,o)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in o)e.setAttribute(k,o[k]);p.append(e);return e};
 const sizes=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--u',e.target.viewBox.baseVal.width/e.contentRect.width)));
-const HOME={a:0,r:78};
+
+// ---- the 3D arm: the SO-101 model of Kindtix Studio's 3D arm panel ----
+const MODEL={"parts":[{"link":"base_link","dark":0,"at":0,"verts":3232,"tris":6793,"lo":[-0.030983,-0.055462,-0.0024],"scale":1.6926069494940038e-06},{"link":"base_link","dark":1,"at":60150,"verts":1134,"tris":2376,"lo":[0.003635,-0.0124,0.0243],"scale":6.927596110268773e-07},{"link":"shoulder_link","dark":0,"at":81210,"verts":3062,"tris":6291,"lo":[-0.050599,-0.026378,-0.038],"scale":1.2848114958840555e-06},{"link":"shoulder_link","dark":1,"at":137328,"verts":1134,"tris":2376,"lo":[-0.042799,-0.019778,-0.0644],"scale":6.927606087095129e-07},{"link":"upper_arm_link","dark":0,"at":158388,"verts":3271,"tris":6688,"lo":[-0.13017,-0.0125,-0.0135],"scale":2.1693747576763547e-06},{"link":"upper_arm_link","dark":1,"at":218142,"verts":1134,"tris":2376,"lo":[-0.12497,-0.0382,-0.0015],"scale":6.927606087035836e-07},{"link":"lower_arm_link","dark":0,"at":239202,"verts":4055,"tris":8331,"lo":[-0.1187,-0.015,-0.012],"scale":1.994351314044958e-06},{"link":"lower_arm_link","dark":1,"at":313518,"verts":1134,"tris":2376,"lo":[-0.1451,-0.0072,-0.0015],"scale":6.927603317706037e-07},{"link":"wrist_link","dark":0,"at":334578,"verts":2879,"tris":5897,"lo":[-0.02,-0.065828,-0.009],"scale":1.1875364369905147e-06},{"link":"wrist_link","dark":1,"at":387234,"verts":880,"tris":1844,"lo":[-0.0124,-0.0626,0.0079],"scale":6.927606087095131e-07},{"link":"gripper_link","dark":0,"at":403578,"verts":2339,"tris":4786,"lo":[-0.0352,-0.028,-0.104379],"scale":1.6079757887759365e-06},{"link":"gripper_link","dark":1,"at":446328,"verts":1134,"tris":2376,"lo":[-0.015,-0.0193,-0.0358],"scale":6.927596110268771e-07},{"link":"moving_jaw_so101_v1_link","dark":0,"at":467388,"verts":1596,"tris":3284,"lo":[-0.0123,-0.082,-0.0051],"scale":1.4037486304177785e-06}],"joints":[{"name":"gripper_frame_joint","parent":"gripper_link","child":"gripper_frame_link","m":[-1.0,0.0,-3e-06,0.0,0.0,1.0,0.0,0.0,3e-06,0.0,-1.0,0.0,-0.0079,-0.000218,-0.098127,1.0]},{"name":"gripper","parent":"gripper_link","child":"moving_jaw_so101_v1_link","m":[1.0,-0.0,0.0,0.0,-0.0,-4e-06,1.0,0.0,0.0,-1.0,-4e-06,0.0,0.0202,0.0188,-0.0234,1.0],"lo":-0.174533,"hi":1.74533},{"name":"wrist_roll","parent":"wrist_link","child":"gripper_link","m":[-0.998815,3e-06,-0.04866,0.0,-0.04866,4e-06,0.998815,0.0,3e-06,1.0,-4e-06,0.0,0.0,-0.0611,0.0181,1.0],"lo":-2.74385,"hi":2.84121},{"name":"wrist_flex","parent":"lower_arm_link","child":"wrist_link","m":[-4e-06,-1.0,-0.0,0.0,1.0,-4e-06,0.0,0.0,-0.0,-0.0,1.0,0.0,-0.1349,0.0052,0.0,1.0],"lo":-1.65806,"hi":1.65806},{"name":"elbow_flex","parent":"upper_arm_link","child":"lower_arm_link","m":[-4e-06,1.0,-0.0,0.0,-1.0,-4e-06,-0.0,0.0,-0.0,0.0,1.0,0.0,-0.11257,-0.028,0.0,1.0],"lo":-1.69,"hi":1.69},{"name":"shoulder_lift","parent":"shoulder_link","child":"upper_arm_link","m":[-4e-06,0.0,1.0,0.0,1.0,-4e-06,4e-06,0.0,4e-06,1.0,0.0,0.0,-0.030399,-0.018278,-0.0542,1.0],"lo":-1.74533,"hi":1.74533},{"name":"shoulder_pan","parent":"base_link","child":"shoulder_link","m":[-1.0,-3e-06,-0.0,0.0,-3e-06,1.0,3e-06,0.0,-0.0,3e-06,-1.0,0.0,0.038835,-0.0,0.0624,1.0],"lo":-1.91986,"hi":1.91986}],"pan":[0.038835,-0.0,0.0624],"from_":0.13,"to":0.33,"down":[[-0.4332,0.9249,1.0291,0.0001],[-0.409,0.9063,0.976,0.0001],[-0.3833,0.8888,0.9203,0.0001],[-0.356,0.8723,0.862,0.0001],[-0.3268,0.8564,0.8012,0.0001],[-0.2956,0.8408,0.7381,0.0001],[-0.2622,0.8252,0.6728,0.0001],[-0.2264,0.8093,0.6054,0.0],[-0.1881,0.7926,0.5363,0.0],[-0.1471,0.7747,0.4657,0.0],[-0.1033,0.7552,0.3939,0.0],[-0.0567,0.7337,0.3213,0.0],[-0.0072,0.7096,0.2484,0.0],[0.0452,0.6826,0.1756,0.0],[0.1003,0.652,0.1035,0.0],[0.1582,0.6175,0.0325,0.0],[0.2188,0.5786,-0.0366,0.0],[0.282,0.5347,-0.1034,0.0],[0.3477,0.4854,-0.1673,0.0],[0.4159,0.43,-0.2276,0.0],[0.4866,0.3679,-0.2837,0.0]],"up":[[-0.5525,0.648,1.4253,0.0001],[-0.5301,0.6326,1.3707,0.0001],[-0.5074,0.6193,1.3139,0.0001],[-0.4842,0.6077,1.2547,0.0001],[-0.4602,0.5978,1.1932,0.0001],[-0.4352,0.5892,1.1294,0.0001],[-0.409,0.5816,1.0632,0.0001],[-0.3811,0.5746,0.9948,0.0],[-0.3514,0.5679,0.9243,0.0],[-0.3196,0.5611,0.8518,0.0],[-0.2853,0.5537,0.7774,0.0],[-0.2484,0.5452,0.7015,0.0],[-0.2086,0.5352,0.6243,0.0],[-0.1658,0.523,0.5461,0.0],[-0.1197,0.5082,0.4672,0.0],[-0.0702,0.4902,0.3883,0.0],[-0.0173,0.4684,0.3097,0.0],[0.0391,0.4421,0.2321,0.0],[0.0989,0.4109,0.156,0.0],[0.1621,0.374,0.0822,0.0],[0.2288,0.3308,0.0112,0.0]]};
+const THREE_AT='https://cdn.jsdelivr.net/npm/three@0.170.0';
+const kit=(async()=>{
+  const [THREE,orbit,data]=await Promise.all([import(THREE_AT+'/+esm'),import(THREE_AT+'/examples/jsm/controls/OrbitControls.js/+esm'),
+    fetch('so101.bin').then(r=>{if(!r.ok)throw new Error('model '+r.status);return r.arrayBuffer()})]);
+  const shapes=MODEL.parts.map(p=>{
+    const raw=new Uint16Array(data,p.at,p.verts*3),pos=new Float32Array(raw.length);raw.forEach((v,i)=>pos[i]=p.lo[i%3]+v*p.scale);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(data,p.at+p.verts*6,p.tris*3),1));return g});
+  return {THREE,OrbitControls:orbit.OrbitControls,shapes};
+})();
+kit.catch(e=>console.warn('3D arm:',e));
+class Stage{
+  constructor({THREE,OrbitControls,shapes},host,{eye,look,lens,turn}){
+    this.r=new THREE.WebGLRenderer({antialias:true,alpha:true});this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    host.insertBefore(this.r.domElement,host.querySelector('.over'));
+    const s=this.s=new THREE.Scene(),c=this.c=new THREE.PerspectiveCamera(lens,W/H,.01,20);c.position.set(...eye);c.lookAt(...look);
+    s.add(new THREE.HemisphereLight(0xffffff,0x3a3a3a,1.7));const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(.6,1.2,.8);s.add(sun);
+    const parts=new THREE.MeshStandardMaterial({color:0xe6e6e6,roughness:.55,metalness:.05,flatShading:true}),motors=new THREE.MeshStandardMaterial({color:0x262626,roughness:.5,metalness:.2,flatShading:true});
+    const links={},link=n=>links[n]||=new THREE.Group();this.turns={};
+    MODEL.parts.forEach((p,i)=>link(p.link).add(new THREE.Mesh(shapes[i],p.dark?motors:parts)));
+    for(const j of MODEL.joints){const f=new THREE.Group(),m=new THREE.Group();new THREE.Matrix4().fromArray(j.m).decompose(f.position,f.quaternion,f.scale);
+      f.add(m);m.add(link(j.child));link(j.parent).add(f);if('lo' in j)this.turns[j.name]=m}
+    const robot=new THREE.Group();robot.add(link(MODEL.joints.find(j=>!MODEL.joints.some(k=>k.child===j.parent)).parent));
+    robot.rotation.x=-Math.PI/2;robot.position.x=-MODEL.pan[0];s.add(robot);
+    this.brick=new THREE.Mesh(new THREE.BoxGeometry(.016,.014,.03),new THREE.MeshStandardMaterial({color:0xf07a94,roughness:.6}));s.add(this.brick);
+    this.tipAt=link('gripper_frame_link');this.V=THREE.Vector3;this.THREE=THREE;
+    if(turn&&matchMedia('(pointer:fine)').matches){ // a finger scrolls the page instead
+      host.classList.add('turn');const o=new OrbitControls(c,this.r.domElement);o.target.set(...look);o.enableZoom=o.enablePan=false;o.maxPolarAngle=1.5;o.update();o.addEventListener('change',()=>this.moved?.())}
+    new ResizeObserver(()=>{this.r.setSize(host.clientWidth,host.clientHeight,false);this.draw()}).observe(host);
+  }
+  pose(q){for(const k in q)this.turns[k].rotation.z=q[k]}
+  tip(){this.s.updateMatrixWorld(true);return this.tipAt.getWorldPosition(new this.V())}
+  draw(){this.r.render(this.s,this.c)}
+}
+// joint angles that put the gripper at a map place: worked out beforehand for 21 distances
+const lerp=(a,b,k)=>a+(b-a)*k;
+function reachTo({a,r,h}){
+  const n=MODEL.down.length-1,x=Math.min(Math.max((r*REACH-MODEL.from_)/(MODEL.to-MODEL.from_),0),1)*n,i=Math.min(Math.floor(x),n-1),f=x-i;
+  const v=[0,1,2,3].map(k=>lerp(lerp(MODEL.down[i][k],MODEL.down[i+1][k],f),lerp(MODEL.up[i][k],MODEL.up[i+1][k],f),Math.min(h,1)));
+  const rest=Math.max(h-1,0),to=(v,k)=>lerp(v,REC[k][0]*Math.PI/180,rest); // folded, as recording 31 starts
+  return {shoulder_pan:to(a-v[3],'base'),shoulder_lift:to(v[0],'lift'),elbow_flex:to(v[1],'elbow'),wrist_flex:to(v[2],'wrist'),wrist_roll:0};
+}
+const over=s=>{const o=mk(s.parentNode,'svg',{class:'over',viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'});sizes.observe(o);return o};
+
+const HOME={a:0,r:NEAR*FAR,h:2}; // h: 0 at the table, 1 above it, 2 folded away
 class Table{
   constructor(id,arm=true){
     const s=this.svg=$(id);sizes.observe(s);
-    for(const g of ['gp','gd','gx','ga','gt'])this[g]=mk(s,'g',{});
+    for(const g of ['gp','gd','gx','gt'])this[g]=mk(s,'g',{});
     this.pts=[];this.shown=[];this.tip={...HOME};this.g=1;this.held=null;this.jobs=[];this.on=true;this.vis=true;
     if(arm){
-      this.brick=mk(this.ga,'rect',{x:-8,y:-5,width:16,height:10,fill:'#e58aa5'});
-      this.link=mk(this.ga,'path',{stroke:'var(--arm)','stroke-width':11,'stroke-linecap':'butt'});
-      this.jaw=mk(this.ga,'path',{fill:'none',stroke:'var(--arm)','stroke-width':4});
-      mk(this.ga,'circle',{cx:BX,cy:BY,r:17,fill:'var(--arm)'});
-      new IntersectionObserver(e=>this.vis=e.at(-1).isIntersecting).observe(s);
-      this.arm();let last=performance.now();
+      this.gt=mk(over(s),'g',{});
+      new IntersectionObserver(e=>{this.vis=e.at(-1).isIntersecting;this.arm()}).observe(s);
+      kit.then(k=>{this.stage=new Stage(k,s.parentNode,{eye:EYE,look:LOOK,lens:LENS});this.arm()}).catch(()=>{});
+      let last=performance.now();
       const loop=now=>{const dt=Math.min(now-last,50);last=now;if(this.on&&this.vis)this.step(dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
-    }else mk(this.ga,'circle',{cx:BX,cy:BY,r:9,fill:'var(--arm)'});
+    }else{const c=see([0,0,0]);mk(s,'circle',{cx:c.x,cy:c.y,r:9,fill:'var(--dot)'})}
   }
   step(dt){for(const j of [...this.jobs]){j.t+=dt;const k=Math.min(j.t/j.ms,1);j.fn?.(k);if(k===1){this.jobs=this.jobs.filter(x=>x!==j);j.done()}}}
   wait(ms,fn){return new Promise(done=>this.jobs.push({t:0,ms,fn,done}))}
   stop(){this.jobs=[]}
-  arm(){ // turned by the base, as far out as the shoulder says; the jaws reach round the brick
-    const {a,r}=this.tip,deg=a*180/Math.PI,j=9+6*this.g;
-    this.link.setAttribute('d',`M${BX} ${BY}V${BY-r+22}`);this.link.setAttribute('transform',`rotate(${deg} ${BX} ${BY})`);
-    this.jaw.setAttribute('d',`M${BX-j} ${BY-r-7}V${BY-r+12}L${BX-4} ${BY-r+23}H${BX+4}L${BX+j} ${BY-r+12}V${BY-r-7}`);this.jaw.setAttribute('transform',`rotate(${deg} ${BX} ${BY})`);
-    this.brick.setAttribute('visibility',this.held?'visible':'hidden');
-    if(this.held){const c=xy(this.held);this.brick.setAttribute('transform',`translate(${c.x} ${c.y}) rotate(${this.held.a*180/Math.PI})`)}
+  arm(){
+    const s=this.stage;if(!s||!this.vis)return;
+    s.pose({...reachTo(this.tip),gripper:.1+.75*this.g*Math.min(2-this.tip.h,1)});
+    s.brick.visible=!!this.held;
+    if(this.held){s.brick.position.set(...at3(this.held,.008));s.brick.rotation.y=-this.held.a}
+    s.draw();
   }
   draw(){
     if(!this.shown.every((p,i)=>p===this.pts[i])){this.gd.replaceChildren();this.shown=[]}
@@ -227,9 +282,11 @@ class Table{
       mk(this.gt,'circle',{cx:c.x,cy:c.y,r:13,fill:'#2fa3a8',stroke:'var(--table)','stroke-width':2});
       mk(this.gt,'text',{x:c.x,y:c.y,'text-anchor':'middle','dominant-baseline':'central',style:'fill:#000;stroke:none'}).textContent=i+1});
   }
-  move(to,ms){const f={...this.tip};return this.wait(ms,k=>{const e=k*k*(3-2*k);this.tip={a:f.a+(to.a-f.a)*e,r:f.r+(to.r-f.r)*e};this.arm()})}
+  // up, across, and down again
+  move(to,ms){const f={...this.tip},end=to.h??0;return this.wait(ms,k=>{const e=k*k*(3-2*k),up=lerp(f.h,1,Math.min(k/.3,1)),h=k<.65?up:lerp(up,end,(k-.65)/.35);
+    this.tip={a:lerp(f.a,to.a,e),r:lerp(f.r,to.r,e),h};this.arm()})}
   async record(ps,ms=420){
-    this.held=polar(ps[0]);this.g=1;await this.move(this.held,ms);
+    this.held={...polar(ps[0]),h:0};this.g=1;await this.move(this.held,ms);
     await this.wait(ms*.35,k=>{this.g=1-k;this.arm()});
     this.pts.push(...ps);this.draw();
     await this.wait(ms*.35);this.held=null;this.g=1;this.arm();
@@ -275,24 +332,41 @@ $('play').onclick=()=>{if(ended||!t1.jobs.length)return story(0);t1.on=!t1.on;la
 if(calm){setup(3);t1.on=false;label()}else story(0);
 
 // ---- one recording ----
-// The whole swing is wider than the pick-up area, so this fan covers every reading in it.
-const t2=new Table('t2'),LAST=REC.base.length-1,TOP=Math.max(...REC.grip);
+// The arm moves by its real readings: -100..100 read as degrees, as in Studio's 3D arm panel.
+const s2=$('t2').parentNode,o2=mk(over($('t2')),'g',{}),LAST=REC.base.length-1,TOP=Math.max(...REC.grip);
 const read=(k,t)=>{const v=REC[k],i=Math.min(Math.floor(t*LAST),LAST-1),f=t*LAST-i;return v[i]+(v[i+1]-v[i])*f};
-const pose=t=>({a:read('base',t)*.9*Math.PI/180,r:(.3+.7*(read('lift',t)+100)/110)*FAR});
 const GRIP=REC.at/REC.s,SHUT=read('grip',GRIP),OPEN=REC.grip.findIndex((v,i)=>i/LAST>GRIP&&v>SHUT+2)/LAST;
-const BRICK=pose(GRIP),BOX=pose(OPEN),box=xy(BOX);
-mk(t2.gp,'rect',{x:box.x-29,y:box.y-23,width:58,height:46,fill:'none',stroke:'var(--dot)','stroke-width':3});
+const JAW=MODEL.joints.find(j=>j.name==='gripper'),pose=t=>{const d=k=>read(k,t)*Math.PI/180;
+  return {shoulder_pan:d('base'),shoulder_lift:d('lift'),elbow_flex:d('elbow'),wrist_flex:d('wrist'),wrist_roll:d('roll'),gripper:JAW.lo+read('grip',t)/100*(JAW.hi-JAW.lo)}};
+const t2={jobs:[],stop(){this.jobs=[]},wait(ms,fn){this.jobs=[{t:0,ms,fn}]}};let v2=null,now2=.405;
+{let last=performance.now();const loop=n=>{const dt=Math.min(n-last,50);last=n;const j=t2.jobs[0];if(j){j.t+=dt;const k=Math.min(j.t/j.ms,1);if(k===1)t2.jobs=[];j.fn(k)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+const msg=document.createElement('span');msg.className='msg';msg.textContent='Loading the 3D arm…';s2.append(msg);
+kit.then(k=>{
+  const s=new Stage(k,s2,{eye:[.5,.4,.36],look:[.03,.085,-.01],lens:32,turn:true}),{THREE}=k;msg.remove();
+  const grid=new THREE.GridHelper(.8,16,0x888888,0x555555);grid.material.transparent=true;grid.material.opacity=.35;s.s.add(grid);
+  s.pose(pose(GRIP));const g=s.tip();s.pose(pose(OPEN));const o=s.tip();
+  const pick=new THREE.Vector3(g.x,.008,g.z),drop=new THREE.Vector3(o.x,.01,o.z);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.002,32),new THREE.MeshBasicMaterial({color:0x2fa3a8}));disc.position.set(g.x,.001,g.z);s.s.add(disc);
+  const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.085,.03,.06)),new THREE.LineBasicMaterial({color:0xb0b0b0}));box.position.set(o.x,.015,o.z);s.s.add(box);
+  v2={s,pick,drop,disc,offset:new THREE.Vector3(0,0,0)};s.moved=()=>scrub(now2);scrub(now2);
+}).catch(()=>{msg.textContent='The 3D arm could not load. The gripper line below still works.'});
+function show2(t){
+  o2.replaceChildren();
+  const say=(n,k)=>`${n} ${String(Math.round(read(k,t))).replace('-','−')}`;
+  mk(o2,'text',{x:16,y:H-42}).textContent=say('Base','base');mk(o2,'text',{x:16,y:H-16}).textContent=say('Shoulder','lift');
+  if(!v2)return;const {s,pick,drop,disc}=v2;
+  s.pose(pose(t));const tip=s.tip();
+  s.brick.position.copy(t<GRIP?pick:t<OPEN?tip:drop);s.brick.rotation.y=t<OPEN?-read('base',Math.max(t,GRIP))*Math.PI/180:0;disc.visible=t>=GRIP;
+  s.draw();
+  const flat=(p,up)=>{const q=p.clone();q.y=up;q.project(s.c);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H}};
+  if(t>=GRIP){const c=flat(pick,0);mk(o2,'text',{x:c.x,y:c.y+20,'text-anchor':'middle','dominant-baseline':'hanging'}).textContent='the dot goes here'}
+  const c=flat(drop,0);mk(o2,'text',{x:c.x,y:c.y+44,'text-anchor':'middle','dominant-baseline':'hanging'}).textContent='box';
+}
 const gy=v=>78-v/TOP*66,START=REC.grip.findIndex(v=>v>TOP*.6)/LAST;
 $('graph').innerHTML=`<path d="M0 82H400" stroke="var(--line)" vector-effect="non-scaling-stroke"/><path fill="none" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke" d="M${REC.grip.map((v,i)=>(i/LAST*400).toFixed(1)+' '+gy(v).toFixed(1)).join('L')}"/><path id="ph" stroke="var(--hot)" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
 let phase='';
 function scrub(t){
-  t2.tip=pose(t);t2.g=Math.min(Math.max((read('grip',t)-SHUT)/(TOP-SHUT),0),1);
-  t2.held=t<GRIP?BRICK:t<OPEN?t2.tip:BOX;t2.arm();
-  t2.gd.replaceChildren();t2.gt.replaceChildren();
-  if(t>=GRIP){const c=xy(BRICK);mk(t2.gt,'circle',{cx:c.x,cy:c.y,r:6,fill:'#2fa3a8',stroke:'var(--table)','stroke-width':2});mk(t2.gt,'text',{x:c.x,y:c.y-24,'text-anchor':'middle'}).textContent='the dot goes here'}
-  const say=(n,k)=>`${n} ${String(Math.round(read(k,t))).replace('-','−')}`;
-  mk(t2.gt,'text',{x:16,y:H-42,class:'num'}).textContent=say('Base','base');mk(t2.gt,'text',{x:16,y:H-16,class:'num'}).textContent=say('Shoulder','lift');
-  mk(t2.gt,'text',{x:box.x,y:box.y+30,'text-anchor':'middle','dominant-baseline':'hanging'}).textContent='box';
+  now2=t;show2(t);
   $('ph').setAttribute('d',`M${t*400} 0V82`);$('gv').textContent=Math.round(read('grip',t));
   const p=t<START?'rest':t<GRIP?'reach':t<OPEN?'carry':'drop';
   if(p!==phase){phase=p;const s={rest:['The arm sets off','The recording stores a reading for every joint, 30 times a second. The two the coach maps are shown in the corner.'],
@@ -307,7 +381,7 @@ scrub(.405);
 
 // ---- your turn ----
 const t3=new Table('t3');
-let queue=[],busy=false,now;
+let queue=[],busy=false,picking=false,now;
 function fresh(){
   now=coach(t3.pts);t3.draw();t3.map(now,true);t3.mark(now.spots.slice(0,1));const s=now.spots[0];
   $('n1').textContent=t3.pts.length;$('n2').textContent=now.cover+'%';
@@ -316,14 +390,14 @@ function fresh(){
 }
 async function add(p){
   queue.push(p);if(busy)return;busy=true;
-  while(queue.length){await t3.record(ten(queue.shift(),t3.pts.length),calm?1:420);fresh()}
+  while(queue.length){picking=true;await t3.record(ten(queue.shift(),t3.pts.length),calm?1:420);fresh();picking=false;if(!queue.length)await t3.park()}
   busy=false;
 }
-const halt=()=>{t3.stop();queue=[];busy=false;t3.held=null;t3.g=1;t3.arm()};
+const halt=()=>{t3.stop();queue=[];busy=picking=false;t3.held=null;t3.g=1;t3.arm()};
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
-$('t3').onclick=e=>{const r=$('t3').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W-BX,y=BY-(e.clientY-r.top)/r.height*H;
-  add(joints({a:clamp(Math.atan2(x,y),-FAN*1.1,FAN*1.1),r:clamp(Math.hypot(x,y),NEAR*FAR*.8,FAR)}))};
-$('follow').onclick=()=>{if(!busy&&now.spots.length)add(now.spots[0])};
+$('t3').onclick=e=>{const r=$('t3').getBoundingClientRect(),p=floor((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H);
+  add(joints({a:clamp(Math.atan2(p.z,p.x),-FAN*1.1,FAN*1.1),r:clamp(Math.hypot(p.x,p.z)/REACH,NEAR*FAR,FAR)}))};
+$('follow').onclick=()=>{if(!picking&&!queue.length&&now.spots.length)add(now.spots[0])};
 const anywhere=rnd=>FIRST.cells[Math.floor(rnd()*FIRST.cells.length)];
 $('rand').onclick=()=>add(anywhere(Math.random));
 $('undo').onclick=()=>{halt();if(t3.pts.length>REAL.length)t3.pts=t3.pts.slice(0,-10);fresh()};

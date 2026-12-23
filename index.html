@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0f0f0f;--hot:#2fa3a8;--hotink:#58c3c8;--table:#0a0a0a;--area:#2b2b2b;--dot:#9a9a9a}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#a3a3a3;--line:#2c2c2c;--panel:#0f0f0f;--hot:#6f9799;--hotink:#9dbbbc;--table:#0a0a0a;--area:#2b2b2b;--dot:#9a9a9a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",sans-serif;overflow-x:clip}
 .band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
@@ -21,7 +21,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}.lead{color:var(--soft);margin-top:14
 .hero{padding-top:24px}
 svg.table{display:block;width:100%;height:auto;background:var(--table);touch-action:manipulation;outline:1px solid var(--line)}
 svg text{font:600 calc(var(--u,1)*13px)/1 Inter,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--table);stroke-width:calc(var(--u,1)*4px);stroke-linejoin:round}
-.area{fill:var(--area)}.thin{fill:color-mix(in srgb,var(--hot) 42%,var(--table))}.dot{fill:var(--dot)}.dot.new{fill:var(--hot)}.dot.set{stroke:var(--table);stroke-width:2}
+.area{fill:var(--area)}.thin{fill:color-mix(in srgb,var(--hot) 46%,var(--table))}.dot{fill:var(--dot)}.dot.new{fill:var(--hot)}.dot.set{stroke:var(--table);stroke-width:2}
 .dot{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
 .thin{animation:fade .5s}
 @keyframes pop{from{transform:scale(0)}}@keyframes fade{from{opacity:0}}
@@ -222,7 +222,7 @@ class Stage{
       f.add(m);m.add(link(j.child));link(j.parent).add(f);if('lo' in j)this.turns[j.name]=m}
     const robot=new THREE.Group();robot.add(link(MODEL.joints.find(j=>!MODEL.joints.some(k=>k.child===j.parent)).parent));
     robot.rotation.x=-Math.PI/2;robot.position.x=-MODEL.pan[0];s.add(robot);
-    this.brick=new THREE.Mesh(new THREE.BoxGeometry(.016,.014,.03),new THREE.MeshStandardMaterial({color:0xf07a94,roughness:.6}));s.add(this.brick);
+    this.brick=new THREE.Mesh(new THREE.BoxGeometry(.016,.014,.03),new THREE.MeshStandardMaterial({color:0xb58d95,roughness:.6}));s.add(this.brick);
     this.tipAt=link('gripper_frame_link');this.V=THREE.Vector3;this.THREE=THREE;
     if(turn&&matchMedia('(pointer:fine)').matches){ // a finger scrolls the page instead
       host.classList.add('turn');const o=new OrbitControls(c,this.r.domElement);o.target.set(...look);o.enableZoom=o.enablePan=false;o.maxPolarAngle=1.5;o.update();o.addEventListener('change',()=>this.moved?.())}
@@ -279,7 +279,7 @@ class Table{
         if(named.has(p.n))continue;named.add(p.n);const d=Math.hypot(q.x-c.x,q.y-c.y)||1;
         mk(this.gt,'text',{x:q.x+(q.x-c.x)/d*18,y:q.y+(q.y-c.y)/d*18+5,'text-anchor':'middle'}).textContent=p.n}});
     (spots||[]).forEach((s,i)=>{const c=place(s);
-      mk(this.gt,'circle',{cx:c.x,cy:c.y,r:13,fill:'#2fa3a8',stroke:'var(--table)','stroke-width':2});
+      mk(this.gt,'circle',{cx:c.x,cy:c.y,r:13,fill:'#6f9799',stroke:'var(--table)','stroke-width':2});
       mk(this.gt,'text',{x:c.x,y:c.y,'text-anchor':'middle','dominant-baseline':'central',style:'fill:#000;stroke:none'}).textContent=i+1});
   }
   // up, across, and down again
@@ -346,7 +346,7 @@ kit.then(k=>{
   const grid=new THREE.GridHelper(.8,16,0x888888,0x555555);grid.material.transparent=true;grid.material.opacity=.35;s.s.add(grid);
   s.pose(pose(GRIP));const g=s.tip();s.pose(pose(OPEN));const o=s.tip();
   const pick=new THREE.Vector3(g.x,.008,g.z),drop=new THREE.Vector3(o.x,.01,o.z);
-  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.002,32),new THREE.MeshBasicMaterial({color:0x2fa3a8}));disc.position.set(g.x,.001,g.z);s.s.add(disc);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.002,32),new THREE.MeshBasicMaterial({color:0x6f9799}));disc.position.set(g.x,.001,g.z);s.s.add(disc);
   const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.085,.03,.06)),new THREE.LineBasicMaterial({color:0xb0b0b0}));box.position.set(o.x,.015,o.z);s.s.add(box);
   v2={s,pick,drop,disc,offset:new THREE.Vector3(0,0,0)};s.moved=()=>scrub(now2);scrub(now2);
 }).catch(()=>{msg.textContent='The 3D arm could not load. The gripper line below still works.'});

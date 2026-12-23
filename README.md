@@ -6,7 +6,7 @@ There is nothing to install or build, but the 3D arm needs the page to come from
 
 ## Data
 
-The grey dots and recording 31 are real joint readings from [lerobot/svla_so101_pickplace](https://huggingface.co/datasets/lerobot/svla_so101_pickplace) (Apache 2.0): 50 recordings of an SO-101 arm. The pick-ups were found by Kindtix Studio. The teal dots that the page adds are examples, not recordings.
+The grey dots and recording 31 are real joint readings from [lerobot/svla_so101_pickplace](https://huggingface.co/datasets/lerobot/svla_so101_pickplace) (Apache 2.0): 50 recordings of an SO-101 arm. The pick-ups were found by Kindtix Studio. The white dots that the page adds are examples, not recordings.
 
 ## The 3D arm
 
